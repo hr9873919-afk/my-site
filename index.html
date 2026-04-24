@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نبض الكورة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <nav class="site-nav">
+            <a class="brand" href="index.html">نبض الكورة</a>
+            <div class="nav-links">
+                <a href="index.html" class="active">الرئيسية</a>
+                <a href="matches.html">المباريات</a>
+                <a href="admin.html">لوحة التحكم</a>
+            </div>
+        </nav>
+
+        <header class="hero-banner glass-card">
+            <div class="hero-text">
+                <span class="section-badge">أخبار كروية موثقة</span>
+                <h1>تابع آخر الأخبار من مصادر واضحة ومرتبة</h1>
+                <p>
+                    الأخبار المعروضة هنا يتم إدخالها من خلال لوحة التحكم مع اسم المصدر والرابط المباشر للخبر،
+                    حتى يبقى المحتوى حقيقي وقابل للمراجعة.
+                </p>
+                <div class="hero-actions">
+                    <a href="admin.html" class="btn primary-btn">أضف خبر جديد</a>
+                    <a href="matches.html" class="btn secondary-btn">شوف المباريات</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="stat-chip">
+                    <span>آخر خبر مميز</span>
+                    <strong id="heroHeadline">جاري تحميل الأخبار</strong>
+                </div>
+                <div class="mini-score">
+                    <span>عدد الأخبار</span>
+                    <strong id="newsCount">0 خبر</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="news-feed-layout">
+            <section class="featured-news glass-card">
+                <div class="section-head">
+                    <div>
+                        <span class="card-kicker">الخبر الرئيسي</span>
+                        <h2 id="featuredTitle">لا يوجد خبر منشور حتى الآن</h2>
+                    </div>
+                </div>
+
+                <div class="featured-media" id="featuredImageWrap">
+                    <img id="featuredImage" alt="صورة الخبر">
+                </div>
+
+                <div class="featured-meta" id="featuredMeta"></div>
+                <p class="card-text" id="featuredSummary">
+                    ادخل إلى لوحة التحكم وأضف أول خبر مع المصدر والرابط لكي يظهر هنا بشكل مباشر.
+                </p>
+
+                <div class="featured-actions" id="featuredActions"></div>
+
+                <div class="comment-box">
+                    <label for="commentInput" class="form-label">شارك تعليقك على الخبر الرئيسي</label>
+                    <input type="text" id="commentInput" class="form-control custom-input" placeholder="اكتب رأيك في الخبر">
+                    <button class="btn primary-btn mt-3" onclick="addComment()">إرسال التعليق</button>
+                    <ul id="commentsList" class="comments-list"></ul>
+                </div>
+            </section>
+
+            <aside class="side-panel">
+                <div class="glass-card side-card">
+                    <span class="card-kicker">الموثوقية</span>
+                    <h3>كل خبر له مصدر</h3>
+                    <p>كل بطاقة خبر تحتوي على اسم المصدر ورابطه حتى تقدر تراجع المعلومة بسهولة.</p>
+                </div>
+                <div class="glass-card side-card">
+                    <span class="card-kicker">الإدارة</span>
+                    <h3>تحكم كامل</h3>
+                    <p>من لوحة التحكم تقدر تضيف وتحدف الأخبار وتعيد ترتيب المحتوى يدويًا بسرعة.</p>
+                </div>
+            </aside>
+        </main>
+
+        <section class="news-list-section">
+            <div class="section-head section-head-spaced">
+                <div>
+                    <span class="card-kicker">آخر الأخبار</span>
+                    <h2>الأرشيف الإخباري</h2>
+                </div>
+                <a href="admin.html" class="btn secondary-btn">إدارة الأخبار</a>
+            </div>
+
+            <div class="news-grid" id="newsList"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        renderNewsPage();
+    </script>
+</body>
+</html>
